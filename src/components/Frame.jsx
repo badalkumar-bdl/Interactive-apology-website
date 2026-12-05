@@ -12,11 +12,18 @@ const Frame = ({ image, text, onNext }) => {
         {/* LEFT : IMAGE FRAME */}
         <div className="flex justify-center">
           <div className="w-[440px] h-[560px] bg-white/90 backdrop-blur-xl rounded-[3rem] shadow-2xl p-6 flex items-center justify-center">
-            <img
-              src={image}
-              alt="memory"
-              className="w-full h-full object-contain rounded-[2.5rem]"
-            />
+            {image ? (
+              <img
+                src={image}
+                alt="memory"
+                className="w-full h-full object-contain rounded-[2.5rem]"
+              />
+            ) : (
+              <div className="w-full h-full rounded-[2.5rem] border-2 border-dashed border-pink-300 bg-pink-50/60 flex flex-col items-center justify-center text-center p-8 text-rose-500">
+                <span className="text-5xl mb-4">📸</span>
+                <p className="text-2xl font-medium">Collage coming soon 💖</p>
+              </div>
+            )}
           </div>
         </div>
 
